@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Время отдыхать</title>
+  <script src="https://telegram.org"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="tabs" id="nav-tabs">
+    <button class="tab-btn active" data-tab="form">Вечерний ритуал</button>
+    <button class="tab-btn" data-tab="stats">Динамика</button>
+  </div>
+
+  <!-- Вкладка 1: Форма -->
+  <div id="form-screen">
+    <h3>1. Получилось отложить дела на сегодня?</h3>
+    <div class="options" id="ritual-group">
+      <button class="btn active" data-val="Да">Да, всё закрыла</button>
+      <button class="btn" data-val="Частично">Почти</button>
+      <button class="btn" data-val="Нет">Сегодня нет</button>
+    </div>
+
+    <h3>2. Выгрузка мыслей на бумагу</h3>
+    <textarea id="thoughts" placeholder="Напиши всё, что крутится в голове или просится в список на завтра..."></textarea>
+
+    <h3>3. Уровень напряжения сейчас (1 — спокойно, 5 — тревожно)</h3>
+    <div class="options" id="anxiety-group">
+      <button class="btn" data-val="1">1</button>
+      <button class="btn" data-val="2">2</button>
+      <button class="btn active" data-val="3">3</button>
+      <button class="btn" data-val="4">4</button>
+      <button class="btn" data-val="5">5</button>
+    </div>
+
+    <button class="submit-btn" id="send-btn">Завершить день</button>
+  </div>
+
+  <!-- Вкладка 2: График -->
+  <div id="stats-screen">
+    <div class="period-filters" id="period-group">
+      <button class="period-btn active" data-days="7">Неделя</button>
+      <button class="period-btn" data-days="14">2 недели</button>
+      <button class="period-btn" data-days="30">Месяц</button>
+      <button class="period-btn" data-days="all">Год</button>
+    </div>
+
+    <div class="summary-cards">
+      <div class="card">
+        <div class="card-label">Средний фон</div>
+        <div class="card-val" id="avg-anxiety">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Дела закрыты</div>
+        <div class="card-val" id="ritual-rate">—</div>
+      </div>
+    </div>
+
+    <div class="chart-box" id="chart-container">
+      <div class="status-msg">Загружаю данные...</div>
+    </div>
+  </div>
+
+  <!-- Экран дыхания -->
+  <div id="breath-screen">
+    <p id="breath-phase">Приготовься...</p>
+    <div class="circle" id="breath-circle"></div>
+    <p id="breath-timer">Осталось 30 сек</p>
+    <button class="skip-btn" id="skip-btn">Пропустить и закрыть</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
