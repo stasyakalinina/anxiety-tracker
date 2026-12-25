@@ -1,8 +1,25 @@
-const tg = window.Telegram.WebApp;
-tg.expand();
-
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbxwL2YyMhdlmX8ZUXSAb9RugruuMZ48rHV9R7FYcQ7MtLDY3hyHWW2v3kmakwVp5Nlj/exec';
+const tg = window.Telegram?.WebApp;
 let cachedHistory = null;
+
+// Точка входа (запускается автоматически после парсинга DOM благодаря атрибуту defer)
+function initApp() {
+  if (tg) {
+    tg.ready();
+    tg.expand();
+  }
+
+  setupTabs();
+  setupGroup('ritual-group');
+  setupGroup('anxiety-group');
+  setupGroup('period-group', (btn) => {
+    if (cachedHistory) {
+      renderStats(cachedHistory, btn.dataset.days);
+    }
+  });
+
+  document.getElementById('send-btn').addEventListener('click', handleFormSubmit);
+}
 
 // Переключение вкладок
 document.querySelectorAll('.tab-btn').forEach(tab => {
